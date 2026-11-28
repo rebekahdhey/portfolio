@@ -26,7 +26,6 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Lenis smooth scroll — recommended base styles */
 html.lenis,
 html.lenis body {
   height: auto;
@@ -43,4 +42,19 @@ html.lenis body {
 ::selection {
   background: var(--color-ink);
   color: var(--color-paper);
+}
+
+html.loading,
+html.loading body {
+  overflow: hidden;
+  height: 100%;
+}
+
+[data-nav] {
+  transition: opacity 0.8s var(--ease-hop);
+}
+
+html.loading [data-nav] {
+  opacity: 0;
+  pointer-events: none;
 }

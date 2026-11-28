@@ -66,7 +66,7 @@ function Nav() {
   }
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 grid grid-cols-[1fr_auto_1fr] items-center px-4 py-4 sm:px-8 sm:py-6">
+    <header data-nav className="fixed inset-x-0 top-0 z-50 grid grid-cols-[1fr_auto_1fr] items-center px-4 py-4 sm:px-8 sm:py-6">
       {/* Logo */}
       <a
         href="#home"

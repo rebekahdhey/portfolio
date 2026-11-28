@@ -3,6 +3,7 @@ import SmoothScroll from "./components/SmoothScroll"
 import { navLinks } from "./data/navLinks"
 import { gsap, useGSAP } from "./lib/gsap"
 import Nav from "./components/Nav"
+import Hero from "./components/Hero"
 
 type PlaceholderProps = {
   id: string
@@ -51,6 +52,7 @@ function App() {
       <SmoothScroll />
       <Nav />
       <main>
+        <Hero />
         {navLinks.map((link) => (
           <Placeholder
             key={link.id}
