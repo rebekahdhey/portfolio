@@ -48,7 +48,7 @@ function Experience() {
 
   return (
     <section id="experience" ref={root} className="bg-night text-paper">
-      <div className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
+      <div className="mx-auto px-6 py-24 sm:py-32">
         <h2 className="text-center font-display text-3xl font-medium uppercase tracking-[0.02em]">
           Experience
         </h2>

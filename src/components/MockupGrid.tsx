@@ -73,7 +73,7 @@ function MockupGrid({ images, className = "" }: MockupGridProps) {
   return (
     <div
       ref={root}
-      className={`mx-auto grid max-w-6xl grid-cols-2 gap-3 px-5 sm:gap-6 sm:px-8 ${className}`}
+      className={`mx-auto grid grid-cols-2 gap-3 px-5 sm:gap-6 sm:px-8 ${className}`}
     >
       {images.map((src) => (
         <div
