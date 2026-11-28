@@ -1,0 +1,67 @@
+import { useRef } from "react"
+import SmoothScroll from "./components/SmoothScroll"
+import { navLinks } from "./data/navLinks"
+import { gsap, useGSAP } from "./lib/gsap"
+import Nav from "./components/Nav"
+
+type PlaceholderProps = {
+  id: string
+  label: string
+  dark: boolean
+}
+
+function Placeholder({ id, label, dark }: PlaceholderProps) {
+  const ref = useRef<HTMLElement>(null)
+
+  useGSAP(
+    () => {
+      gsap.from("h2", {
+        y: 60,
+        opacity: 0,
+        duration: 1,
+        ease: "hop",
+        scrollTrigger: {
+          trigger: ref.current,
+          start: "top 70%",
+          toggleActions: "play none none reverse",
+        },
+      })
+    },
+    { scope: ref },
+  )
+
+  return (
+    <section
+      id={id}
+      ref={ref}
+      className={`flex min-h-svh items-center justify-center ${
+        dark ? "bg-night text-paper" : "bg-paper text-ink"
+      }`}
+    >
+      <h2 className="font-display text-5xl font-light tracking-tight sm:text-7xl">
+        {label}
+      </h2>
+    </section>
+  )
+}
+
+function App() {
+  return (
+    <>
+      <SmoothScroll />
+      <Nav />
+      <main>
+        {navLinks.map((link) => (
+          <Placeholder
+            key={link.id}
+            id={link.id}
+            label={link.label}
+            dark={link.theme === "dark"}
+          />
+        ))}
+      </main>
+    </>
+  )
+}
+
+export default App
