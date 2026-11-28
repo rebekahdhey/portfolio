@@ -1,3 +1,4 @@
+
 import { useRef } from "react"
 import { gsap, useGSAP } from "../lib/gsap"
 
@@ -14,70 +15,62 @@ function ServicesReveal({ image }: ServicesRevealProps) {
       const [top, middle, bottom] = strips
       const mm = gsap.matchMedia()
 
-      mm.add(
-        {
-          compact: "(max-width: 1000px)",
-          reduce: "(prefers-reduced-motion: reduce)",
-        },
-        (ctx) => {
-          const { compact, reduce } = ctx.conditions as Record<string, boolean>
+      
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const compact = window.matchMedia("(max-width: 1000px)").matches
+        const minScale = compact ? 0.3 : 0.1
 
-          if (reduce) {
-            gsap.set([top, bottom], { display: "none" })
-            return
-          }
-
-          const minScale = compact ? 0.3 : 0.1
-
-          gsap.fromTo(
-            [top, bottom],
-            { xPercent: 100 },
-            {
-              xPercent: 0,
-              ease: "none",
-              scrollTrigger: {
-                trigger: root.current,
-                start: "top bottom",
-                end: "top top",
-                scrub: 1,
-              },
+        // 1. Horizontal strip reveal
+        gsap.fromTo(
+          [top, bottom],
+          { xPercent: 100 },
+          {
+            xPercent: 0,
+            ease: "none",
+            scrollTrigger: {
+              trigger: root.current,
+              start: "top bottom",
+              end: "top top",
+              scrub: 1,
             },
-          )
-          gsap.fromTo(
-            middle,
-            { xPercent: -100 },
-            {
-              xPercent: 0,
-              ease: "none",
-              scrollTrigger: {
-                trigger: root.current,
-                start: "top bottom",
-                end: "top top",
-                scrub: 1,
-              },
-            },
-          )
+          },
+        )
 
-          // 2. Pinned: converge, then shrink away
-          gsap
-            .timeline({
-              defaults: { ease: "none" },
-              scrollTrigger: {
-                trigger: root.current,
-                start: "top top",
-                end: () => `+=${window.innerHeight * 2}`,
-                pin: true,
-                scrub: 1,
-                invalidateOnRefresh: true,
-              },
-            })
-            .to(top, { yPercent: 100, duration: 1 }, 0)
-            .to(bottom, { yPercent: -100, duration: 1 }, 0)
-            .to(strips, { scale: minScale, duration: 1 }, 1)
-        },
-      )
+        gsap.fromTo(
+          middle,
+          { xPercent: -100 },
+          {
+            xPercent: 0,
+            ease: "none",
+            scrollTrigger: {
+              trigger: root.current,
+              start: "top bottom",
+              end: "top top",
+              scrub: 1,
+            },
+          },
+        )
+
+        // 2. Pin and converge the strips
+        gsap
+          .timeline({
+            defaults: { ease: "none" },
+            scrollTrigger: {
+              trigger: root.current,
+              start: "top top",
+              end: () => `+=${window.innerHeight * 2}`,
+              pin: true,
+              scrub: 1,
+              invalidateOnRefresh: true,
+            },
+          })
+          .to(top, { yPercent: 100, duration: 1 }, 0)
+          .to(bottom, { yPercent: -100, duration: 1 }, 0)
+          .to(strips, { scale: minScale, duration: 1 }, 1)
+      })
 
       return () => mm.revert()
+
     },
     { scope: root },
   )
