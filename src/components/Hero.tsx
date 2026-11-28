@@ -261,7 +261,7 @@ function Hero() {
                 scrollToTarget("#projects")
               }}
             >
-              View my work
+              View my project
             </Button>
           </div>
           <div data-cta>
