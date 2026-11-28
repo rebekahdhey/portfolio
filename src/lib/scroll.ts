@@ -22,9 +22,13 @@ export function unlockScroll() {
   ScrollTrigger.refresh()
 }
 
-export function scrollToTarget(target: string | HTMLElement | number) {
+export function scrollToTarget(
+  target: string | HTMLElement | number,
+  offset = 0,
+) {
   if (instance) {
     instance.scrollTo(target, {
+      offset,
       duration: 1.2,
       easing: gsap.parseEase("hop"),
     })
@@ -33,10 +37,14 @@ export function scrollToTarget(target: string | HTMLElement | number) {
 
   // No Lenis (reduced motion): fall back to a normal jump
   if (typeof target === "number") {
-    window.scrollTo({ top: target })
-  } else {
-    const el =
-      typeof target === "string" ? document.querySelector(target) : target
-    el?.scrollIntoView()
+    window.scrollTo({ top: target + offset })
+    return
+  }
+
+  const el =
+    typeof target === "string" ? document.querySelector(target) : target
+  if (el) {
+    const top = el.getBoundingClientRect().top + window.scrollY + offset
+    window.scrollTo({ top })
   }
 }

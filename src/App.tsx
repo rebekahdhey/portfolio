@@ -1,9 +1,11 @@
 import { useRef } from "react"
+import About from "./components/About"
+import Experience from "./components/Experience"
+import Hero from "./components/Hero"
+import Nav from "./components/Nav"
 import SmoothScroll from "./components/SmoothScroll"
 import { navLinks } from "./data/navLinks"
 import { gsap, useGSAP } from "./lib/gsap"
-import Nav from "./components/Nav"
-import Hero from "./components/Hero"
 
 type PlaceholderProps = {
   id: string
@@ -46,6 +48,8 @@ function Placeholder({ id, label, dark }: PlaceholderProps) {
   )
 }
 
+const built = ["home", "about", "experience"]
+
 function App() {
   return (
     <>
@@ -53,14 +57,18 @@ function App() {
       <Nav />
       <main>
         <Hero />
-        {navLinks.map((link) => (
-          <Placeholder
-            key={link.id}
-            id={link.id}
-            label={link.label}
-            dark={link.theme === "dark"}
-          />
-        ))}
+        <About />
+        <Experience />
+        {navLinks
+          .filter((link) => !built.includes(link.id))
+          .map((link) => (
+            <Placeholder
+              key={link.id}
+              id={link.id}
+              label={link.label}
+              dark={link.theme === "dark"}
+            />
+          ))}
       </main>
     </>
   )
