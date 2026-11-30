@@ -1,17 +1,36 @@
 import { useRef } from "react"
 import { gsap, useMotionGSAP } from "../lib/gsap"
 
+type Variant = "wide" | "tall"
+
 interface MockupGridProps {
   images: string[]
+  variant?: Variant
   className?: string
 }
 
-function MockupGrid({ images, className = "" }: MockupGridProps) {
+const variants: Record<Variant, { grid: string; tile: string }> = {
+  wide: {
+    grid: "grid-cols-2",
+    tile: "aspect-16/10 bg-white/5",
+  },
+  tall: {
+    grid: "grid-cols-2 md:grid-cols-4",
+    tile: "aspect-6/10 bg-ink/5",
+  },
+}
+
+function MockupGrid({
+  images,
+  variant = "wide",
+  className = "",
+}: MockupGridProps) {
   const root = useRef<HTMLDivElement>(null)
 
   useMotionGSAP(() => {
     const tiles = gsap.utils.selector(root)("[data-tile]") as HTMLElement[]
 
+    // Entrance: tiles rise in one after another
     gsap.from(tiles, {
       opacity: 0,
       y: 60,
@@ -25,6 +44,7 @@ function MockupGrid({ images, className = "" }: MockupGridProps) {
       },
     })
 
+    // Interactive tilt: only for real mice, never touch screens
     const hasMouse = window.matchMedia(
       "(hover: hover) and (pointer: fine)",
     ).matches
@@ -70,16 +90,18 @@ function MockupGrid({ images, className = "" }: MockupGridProps) {
     return () => cleanups.forEach((cleanup) => cleanup())
   }, root)
 
+  const styles = variants[variant]
+
   return (
     <div
       ref={root}
-      className={`mx-auto grid grid-cols-2 gap-3 px-5 sm:gap-6 sm:px-8 ${className}`}
+      className={`mx-auto grid gap-3 px-5 sm:gap-6 sm:px-8 ${styles.grid} ${className}`}
     >
       {images.map((src) => (
         <div
           key={src}
           data-tile
-          className="group relative aspect-16/10 overflow-hidden rounded-2xl bg-white/5 will-change-transform sm:rounded-3xl"
+          className={`group relative overflow-hidden rounded-2xl will-change-transform sm:rounded-3xl ${styles.tile}`}
         >
           <img
             src={src}
@@ -97,4 +119,4 @@ function MockupGrid({ images, className = "" }: MockupGridProps) {
   )
 }
 
-export default MockupGrid 
+export default MockupGrid

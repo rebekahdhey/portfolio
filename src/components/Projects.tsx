@@ -1,0 +1,56 @@
+import MockupGrid from "./MockupGrid"
+import ProjectSpotlight from "./ProjectSpotlight"
+import { projects } from "../data/projects"
+import { projectMockups } from "../data/projectMockups"
+import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion"
+
+function ProjectList() {
+  return (
+    <div className="px-6 pb-6 pt-24">
+      <h2 className="text-center font-display text-3xl font-medium uppercase tracking-[0.02em]">
+        Projects
+      </h2>
+
+      <ul className="mx-auto mt-10 grid max-w-5xl gap-8 sm:grid-cols-2">
+        {projects.map((project) => (
+          <li key={project.id}>
+            <a
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+            >
+              <div className="aspect-video overflow-hidden rounded-2xl bg-ink/5 ring-1 ring-black/5">
+                <img
+                  src={project.image}
+                  alt=""
+                  loading="lazy"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <p className="mt-3 text-lg font-medium">{project.name} ↗</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+function Projects() {
+  const reduced = usePrefersReducedMotion()
+
+  return (
+    <section id="projects" className="bg-paper text-ink">
+      {reduced ? <ProjectList /> : <ProjectSpotlight />}
+
+      <MockupGrid
+        images={projectMockups}
+        variant="tall"
+        className="pb-16 pt-4 sm:pb-24"
+      />
+    </section>
+  )
+}
+
+export default Projects

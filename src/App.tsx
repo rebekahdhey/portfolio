@@ -3,7 +3,9 @@ import About from "./components/About"
 import Experience from "./components/Experience"
 import Hero from "./components/Hero"
 import Nav from "./components/Nav"
+import Projects from "./components/Projects"
 import SmoothScroll from "./components/SmoothScroll"
+import ToolsMarquee from "./components/ToolsMarquee"
 import { navLinks } from "./data/navLinks"
 import { gsap, useGSAP } from "./lib/gsap"
 
@@ -48,7 +50,8 @@ function Placeholder({ id, label, dark }: PlaceholderProps) {
   )
 }
 
-const built = ["home", "about", "experience"]
+// Sections that are already real components (everything else is a placeholder)
+const built = ["home", "about", "experience", "projects"]
 
 function App() {
   return (
@@ -59,6 +62,9 @@ function App() {
         <Hero />
         <About />
         <Experience />
+        <Projects />
+        <ToolsMarquee />
+
         {navLinks
           .filter((link) => !built.includes(link.id))
           .map((link) => (
