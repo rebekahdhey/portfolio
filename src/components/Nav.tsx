@@ -1,7 +1,7 @@
 
 import { useState } from "react"
 import { navLinks } from "../data/navLinks"
-import { ScrollTrigger, useGSAP } from "../lib/gsap"
+import { gsap, useGSAP } from "../lib/gsap"
 import { scrollToTarget } from "../lib/scroll"
 
 type Theme = "light" | "dark"
@@ -11,14 +11,14 @@ const themeStyles: Record<
   { pill: string; link: string; active: string; logo: string }
 > = {
   light: {
-    pill: "border-black/10 bg-black/5 shadow-[0_4px_24px_rgba(0,0,0,0.06)]",
-    link: "text-ink/60 hover:text-ink",
-    active: "bg-black/8 text-ink",
+    pill: "border-ink/15 bg-paper/95 shadow-[0_4px_24px_rgba(29,29,31,0.12)]",
+    link: "text-ink/70 hover:text-ink",
+    active: "bg-ink/10 text-ink",
     logo: "",
   },
   dark: {
-    pill: "border-white/15 bg-white/10 shadow-[0_4px_24px_rgba(0,0,0,0.25)]",
-    link: "text-paper/60 hover:text-paper",
+    pill: "border-white/20 bg-night/85 shadow-[0_4px_24px_rgba(0,0,0,0.35)]",
+    link: "text-paper/75 hover:text-paper",
     active: "bg-white/15 text-paper",
     logo: "invert",
   },
@@ -29,30 +29,45 @@ function Nav() {
   const [theme, setTheme] = useState<Theme>("light")
 
   useGSAP(() => {
-    navLinks.forEach((link) => {
-      const section = document.getElementById(link.id)
-      if (!section) return
+    const sections = navLinks
+      .map((link) => ({
+        ...link,
+        element: document.getElementById(link.id),
+      }))
+      .filter((link) => link.element)
 
-      // Which section am I reading? (the one crossing 40% down the screen)
-      ScrollTrigger.create({
-        trigger: section,
-        start: "top 40%",
-        end: "bottom 40%",
-        onToggle: (self) => {
-          if (self.isActive) setActiveId(link.id)
-        },
-      })
+    const update = () => {
+      const activePoint = window.innerHeight * 0.4
+      const navPoint = 48
 
-      // What is behind the nav? (the section crossing the top edge)
-      ScrollTrigger.create({
-        trigger: section,
-        start: "top 48px",
-        end: "bottom 48px",
-        onToggle: (self) => {
-          if (self.isActive) setTheme(link.theme)
-        },
-      })
-    })
+      const activeSection =
+        sections.find(({ element }) => {
+          if (!element) return false
+          const rect = element.getBoundingClientRect()
+          return rect.top <= activePoint && rect.bottom >= activePoint
+        }) ?? sections[0]
+
+      const navSection =
+        sections.find(({ element }) => {
+          if (!element) return false
+          const rect = element.getBoundingClientRect()
+          return rect.top <= navPoint && rect.bottom >= navPoint
+        }) ?? activeSection
+
+      if (activeSection) setActiveId(activeSection.id)
+      if (navSection) setTheme(navSection.theme)
+    }
+
+    update()
+    gsap.ticker.add(update)
+    window.addEventListener("scroll", update, { passive: true })
+    window.addEventListener("resize", update)
+
+    return () => {
+      gsap.ticker.remove(update)
+      window.removeEventListener("scroll", update)
+      window.removeEventListener("resize", update)
+    }
   }, [])
 
   const styles = themeStyles[theme]

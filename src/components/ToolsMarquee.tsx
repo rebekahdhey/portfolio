@@ -147,9 +147,7 @@ function ToolsMarquee() {
             ))}
           </div>
 
-          <p className="mt-8 text-center text-[0.7rem] uppercase tracking-[0.2em] text-mute/80">
-            Scroll to speed up · Hover to slow down
-          </p>
+          
         </>
       )}
     </section>

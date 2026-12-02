@@ -171,10 +171,6 @@ function ProjectSpotlight() {
         className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-24 bg-linear-to-t from-paper to-transparent"
       />
 
-      {/* Title + counter */}
-      <h2 className="absolute inset-x-0 top-24 z-20 pt-2 text-center font-display text-[0.8rem] font-medium uppercase tracking-[0.25em]">
-        Projects
-      </h2>
 
       <div className="absolute left-6 top-24 z-20 font-display text-3xl font-light leading-none tabular-nums sm:left-8">
         <span ref={counter} className="inline-block text-ink">

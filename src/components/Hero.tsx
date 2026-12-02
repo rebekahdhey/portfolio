@@ -229,7 +229,7 @@ function Hero() {
             <span
               key={word}
               aria-hidden="true"
-              className="-my-[0.12em] inline-block overflow-hidden py-[0.12em]"
+              className="-mt-[0.12em] -mb-[0.12em] inline-block overflow-hidden py-[0.12em]"
             >
               <span data-word className="inline-block">
                 {word}
